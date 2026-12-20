@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIND HUNTER</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b1c;color:white;font-family:Arial,sans-serif;padding:24px}
+header{text-align:center;padding:35px 10px}
+h1{font-size:45px;letter-spacing:5px;color:#65e8ff}
+header p{color:#aab1d2}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
+.card{background:linear-gradient(145deg,#292c58,#14172d);border:1px solid #494b85;border-radius:18px;padding:20px;color:white;text-align:left;cursor:pointer}
+.card span{font-size:30px}
+.card:hover{border-color:#65e8ff}
+#game{margin:25px auto;max-width:650px;background:#171b35;padding:25px;border-radius:20px;text-align:center}
+button{background:#65e8ff;color:#10142b;border:0;border-radius:10px;padding:12px 18px;font-weight:bold;margin:5px;cursor:pointer}
+#result{color:#65e8ff;font-weight:bold}
+</style>
+</head>
+<body>
+<header>
+<h1>MIND HUNTER</h1>
+<p>THINK • DISCOVER • CONQUER</p>
+<h2>Choose Your Challenge</h2>
+<p>Explore your mind through five challenges.</p>
+</header>
+<div class="grid">
+<button class="card" onclick="start('memory')"><span>🧠</span><h3>Memory Room</h3><small>Memory challenge</small></button>
+<button class="card" onclick="start('logic')"><span>🔷</span><h3>Logic Room</h3><small>Find the pattern</small></button>
+<button class="card" onclick="start('math')"><span>➗</span><h3>Math Challenge</h3><small>Solve the equation</small></button>
+<button class="card" onclick="start('detective')"><span>🔎</span><h3>Detective Room</h3><small>Find the clue</small></button>
+<button class="card" onclick="start('strategy')"><span>♟️</span><h3>Strategy Room</h3><small>Choose wisely</small></button>
+</div>
+<section id="game">
+<h2>Welcome, Hunter!</h2>
+<p>Choose your first challenge.</p>
+<p>Score: <b id="score">0</b></p>
+<div id="question">Your mission starts here.</div>
+<div id="answers"></div>
+<p id="result"></p>
+</section>
+<script>
+let score=0,done={};
+function start(type){
+let q="",answers=[],correct="",explain="";
+if(type==="logic"){q="2, 4, 8, 16, ?";answers=["18","24","32","36"];correct="32";explain="The numbers double each time."}
+if(type==="math"){q="(18 / 3) x 4 + 2 = ?";answers=["20","24","26","28"];correct="26";explain="The answer is 26."}
+if(type==="detective"){q="Which object opens a locked door?";answers=["Book","Key","Glass"];correct="Key";explain="A key opens a locked door."}
+if(type==="strategy"){q="You have 6 energy. Which route leaves 3 energy?";answers=["Route A costs 5","Route B costs 3"];correct="Route B costs 3";explain="6 - 3 = 3."}
+if(type==="memory"){q="Remember this sequence: 🔵 🟣 🟢";answers=["I remembered it!","Show again"];correct="I remembered it!";explain="The sequence was blue, purple, green."}
+document.getElementById("question").textContent=q;
+let box=document.getElementById("answers");box.innerHTML="";
+answers.forEach(a=>{let b=document.createElement("button");b.textContent=a;b.onclick=()=>{
+if(a===correct){if(!done[type]){score+=20;done[type]=true;document.getElementById("score").textContent=score}
+document.getElementById("result").textContent="Correct! "+explain;
+}else{document.getElementById("result").textContent="Try again!"}
+};box.appendChild(b)});
+document.getElementById("result").textContent="";
+}
+</script>
+</body>
+</html>
