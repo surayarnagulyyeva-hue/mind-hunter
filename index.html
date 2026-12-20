@@ -4,62 +4,365 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MIND HUNTER</title>
+<title>MIND HUNTER | Intelligence Lab</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root{
+ --bg:#090d20;--panel:#171e3c;--cyan:#62eaff;
+ --purple:#a58aff;--pink:#ff72bd;--green:#57e6b1;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#090b1c;color:white;font-family:Arial,sans-serif;padding:24px}
-header{text-align:center;padding:35px 10px}
-h1{font-size:45px;letter-spacing:5px;color:#65e8ff}
-header p{color:#aab1d2}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
-.card{background:linear-gradient(145deg,#292c58,#14172d);border:1px solid #494b85;border-radius:18px;padding:20px;color:white;text-align:left;cursor:pointer}
-.card span{font-size:30px}
-.card:hover{border-color:#65e8ff}
-#game{margin:25px auto;max-width:650px;background:#171b35;padding:25px;border-radius:20px;text-align:center}
-button{background:#65e8ff;color:#10142b;border:0;border-radius:10px;padding:12px 18px;font-weight:bold;margin:5px;cursor:pointer}
-#result{color:#65e8ff;font-weight:bold}
+body{
+ margin:0;background:radial-gradient(ellipse at top,#20234c,#090d20 65%);
+ color:white;font-family:Nunito,Arial,sans-serif;
+ min-height:100vh;padding:18px;
+}
+button{font-family:inherit;cursor:pointer}
+header{text-align:center;padding:20px 5px}
+.logo{font-size:clamp(30px,8vw,48px);font-weight:900;letter-spacing:5px;color:var(--cyan);text-shadow:0 0 25px #62eaff66}
+.tag{color:#aab5da;letter-spacing:3px;font-size:11px}
+.container{max-width:850px;margin:auto}
+.panel{
+ background:linear-gradient(145deg,#20294d,#131a35);
+ border:1px solid #49517c;border-radius:22px;
+ padding:22px;margin:17px auto;
+ box-shadow:0 12px 40px #0005;
+ animation:appear .5s ease;
+}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes glow{50%{box-shadow:0 0 30px #62eaff77}}
+h1,h2,h3,p{margin-top:0}
+h2{font-size:24px}
+.muted{color:#aab5da;line-height:1.6}
+.doctor{
+ display:flex;align-items:center;gap:14px;
+ background:#293252;border-radius:17px;padding:14px;
+ margin:18px 0;
+}
+.avatar{
+ width:65px;height:65px;flex-shrink:0;
+ display:grid;place-items:center;font-size:38px;
+ background:linear-gradient(135deg,#62eaff44,#a58aff55);
+ border-radius:18px;animation:float 3s ease-in-out infinite;
+}
+.speech{font-size:13px;color:#e3e9ff;line-height:1.5}
+.speech b{color:var(--cyan);display:block;margin-bottom:4px}
+.nurse .speech b{color:var(--pink)}
+.btn{
+ border:0;border-radius:13px;padding:14px 19px;
+ font-weight:900;background:linear-gradient(100deg,var(--cyan),#a58aff);
+ color:#10142d;width:100%;margin-top:12px;
+ transition:.2s;
+}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.5}
+.secondary{background:#303c65;color:white}
+.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:13px}
+.lab{
+ border:1px solid #4a5480;border-radius:17px;padding:17px;
+ background:linear-gradient(145deg,#30395e,#171d3b);
+ color:white;text-align:left;min-height:145px;
+ transition:.25s;
+}
+.lab:hover{transform:translateY(-5px);border-color:var(--cyan)}
+.lab .emoji{font-size:32px;display:block;margin-bottom:12px}
+.lab strong{font-size:14px}
+.lab small{display:block;color:#aab5da;margin-top:6px}
+.lab.done{border-color:var(--green);background:#173c3b}
+.progress{height:9px;background:#30395c;border-radius:20px;overflow:hidden;margin:15px 0}
+.progress div{height:100%;background:linear-gradient(90deg,var(--cyan),var(--purple));width:0%;transition:.4s}
+.question{font-size:21px;font-weight:900;line-height:1.5;margin:25px 0}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.option{
+ padding:16px;border:1px solid #566087;border-radius:13px;
+ background:#293252;color:white;font-size:15px;font-weight:800;
+}
+.option:active{background:#46558a}
+.option:hover{border-color:var(--cyan)}
+#feedback{min-height:30px;text-align:center;color:var(--green);font-weight:800;margin-top:15px}
+.hidden{display:none!important}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#293252;padding:15px;border-radius:14px}
+.stat b{display:block;color:var(--cyan);font-size:24px}
+.stat span{font-size:12px;color:#c0c9e6}
+.report-bar{height:8px;background:#343c5c;border-radius:10px;margin-top:8px}
+.report-bar div{height:100%;background:linear-gradient(90deg,var(--cyan),var(--pink));border-radius:10px}
+footer{text-align:center;color:#7681a8;font-size:11px;padding:30px}
 </style>
 </head>
+
 <body>
+<div class="container">
+
 <header>
-<h1>MIND HUNTER</h1>
-<p>THINK • DISCOVER • CONQUER</p>
-<h2>Choose Your Challenge</h2>
-<p>Explore your mind through five challenges.</p>
+<div class="logo">MIND HUNTER</div>
+<div class="tag">THINK • DISCOVER • CONQUER</div>
 </header>
-<div class="grid">
-<button class="card" onclick="start('memory')"><span>🧠</span><h3>Memory Room</h3><small>Memory challenge</small></button>
-<button class="card" onclick="start('logic')"><span>🔷</span><h3>Logic Room</h3><small>Find the pattern</small></button>
-<button class="card" onclick="start('math')"><span>➗</span><h3>Math Challenge</h3><small>Solve the equation</small></button>
-<button class="card" onclick="start('detective')"><span>🔎</span><h3>Detective Room</h3><small>Find the clue</small></button>
-<button class="card" onclick="start('strategy')"><span>♟️</span><h3>Strategy Room</h3><small>Choose wisely</small></button>
+
+<section id="welcome" class="panel">
+<div style="font-size:65px;text-align:center;animation:float 3s infinite">🧠</div>
+<h2 style="text-align:center">Welcome to the Intelligence Lab</h2>
+<p class="muted" style="text-align:center">
+A new journey into the world of your mind begins here.
+Explore five laboratories and discover your thinking skills.
+</p>
+
+<div class="doctor">
+<div class="avatar">👨‍⚕️</div>
+<div class="speech"><b>Dr. Alex</b>Welcome, Hunter! I will guide your assessment today.</div>
 </div>
-<section id="game">
-<h2>Welcome, Hunter!</h2>
-<p>Choose your first challenge.</p>
-<p>Score: <b id="score">0</b></p>
-<div id="question">Your mission starts here.</div>
-<div id="answers"></div>
-<p id="result"></p>
+<div class="doctor nurse">
+<div class="avatar">👩‍⚕️</div>
+<div class="speech"><b>Nurse Mia</b>Don't worry! I will help you through every challenge. Let's begin!</div>
+</div>
+<button class="btn" onclick="showScreen('labs')">ENTER THE LABORATORY →</button>
 </section>
+
+<section id="labs" class="hidden">
+<div class="panel">
+<h2>🧪 Research Center</h2>
+<p class="muted">Choose your laboratory. Complete all five to receive your final report.</p>
+<div class="progress"><div id="overallProgress"></div></div>
+<p id="progressText" class="muted">0 / 5 laboratories completed</p>
+<div class="lab-grid" id="labGrid"></div>
+</div>
+<div class="doctor nurse">
+<div class="avatar">👩‍⚕️</div>
+<div class="speech"><b>Nurse Mia</b>Your progress is being recorded. Every challenge explores a different thinking skill!</div>
+</div>
+</section>
+
+<section id="challenge" class="hidden">
+<div class="panel">
+<p class="muted" id="labName">LABORATORY</p>
+<div class="progress"><div id="questionProgress"></div></div>
+<p id="questionCount" class="muted">Question 1 / 3</p>
+<h2 class="question" id="questionText"></h2>
+<div id="options" class="options"></div>
+<div id="feedback"></div>
+<button id="nextButton" class="btn hidden" onclick="nextQuestion()">CONTINUE →</button>
+</div>
+<div class="doctor">
+<div class="avatar">👨‍⚕️</div>
+<div class="speech"><b>Dr. Alex</b><span id="doctorText">Focus carefully. Take your time.</span></div>
+</div>
+</section>
+
+<section id="report" class="hidden">
+<div class="panel">
+<div style="font-size:55px;text-align:center">🏆</div>
+<h2 style="text-align:center">YOUR MIND REPORT</h2>
+<p class="muted" style="text-align:center">MIND HUNTER PERFORMANCE ANALYSIS</p>
+<div class="stat-grid">
+<div class="stat"><span>Overall score</span><b id="totalScore">0</span></b></div>
+<div class="stat"><span>Correct answers</span><b id="correctCount">0</b></div>
+<div class="stat"><span>Completed labs</span><b>5 / 5</b></div>
+<div class="stat"><span>Questions</span><b>15</b></div>
+</div>
+<h3 style="margin-top:25px">Thinking Skills Profile</h3>
+<div id="reportBars"></div>
+<h3>Dr. Alex's Analysis</h3>
+<p id="analysis" class="muted"></p>
+<div class="doctor nurse">
+<div class="avatar">👩‍⚕️</div>
+<div class="speech"><b>Nurse Mia</b>Congratulations, Hunter! You completed all five laboratories!</div>
+</div>
+<p class="muted" style="font-size:11px">
+This is an educational game performance report, not a clinical IQ test, medical diagnosis or validated psychological assessment.
+</p>
+<button class="btn" onclick="restart()">START AGAIN ↻</button>
+</div>
+</section>
+
+<footer>MIND HUNTER © 2026 | THE INTELLIGENCE LAB</footer>
+</div>
+
 <script>
-let score=0,done={};
-function start(type){
-let q="",answers=[],correct="",explain="";
-if(type==="logic"){q="2, 4, 8, 16, ?";answers=["18","24","32","36"];correct="32";explain="The numbers double each time."}
-if(type==="math"){q="(18 / 3) x 4 + 2 = ?";answers=["20","24","26","28"];correct="26";explain="The answer is 26."}
-if(type==="detective"){q="Which object opens a locked door?";answers=["Book","Key","Glass"];correct="Key";explain="A key opens a locked door."}
-if(type==="strategy"){q="You have 6 energy. Which route leaves 3 energy?";answers=["Route A costs 5","Route B costs 3"];correct="Route B costs 3";explain="6 - 3 = 3."}
-if(type==="memory"){q="Remember this sequence: 🔵 🟣 🟢";answers=["I remembered it!","Show again"];correct="I remembered it!";explain="The sequence was blue, purple, green."}
-document.getElementById("question").textContent=q;
-let box=document.getElementById("answers");box.innerHTML="";
-answers.forEach(a=>{let b=document.createElement("button");b.textContent=a;b.onclick=()=>{
-if(a===correct){if(!done[type]){score+=20;done[type]=true;document.getElementById("score").textContent=score}
-document.getElementById("result").textContent="Correct! "+explain;
-}else{document.getElementById("result").textContent="Try again!"}
-};box.appendChild(b)});
-document.getElementById("result").textContent="";
+const labs=[
+{
+ id:"memory",name:"Memory Lab",emoji:"🧠",skill:"Memory",
+ desc:"Remember information",
+ questions:[
+ ["Which color comes first in this sequence? 🔵 🟣 🟢 🟡",["Blue","Purple","Green","Yellow"],0],
+ ["Remember: ⭐ 🌙 🔴. Which symbol was second?",["Star","Moon","Red circle","Blue circle"],1],
+ ["Which number is missing? 4, 8, 12, 16, ?",["18","20","22","24"],1]
+ ]
+},
+{
+ id:"logic",name:"Logic Lab",emoji:"🔷",skill:"Logic",
+ desc:"Discover patterns",
+ questions:[
+ ["2, 4, 8, 16, ?",["20","24","32","36"],2],
+ ["Which one is different?",["Triangle","Square","Circle","Blue"],3],
+ ["A, C, E, G, ?",["H","I","J","K"],1]
+ ]
+},
+{
+ id:"math",name:"Mathematics Lab",emoji:"➗",skill:"Numerical thinking",
+ desc:"Solve number problems",
+ questions:[
+ ["18 ÷ 3 × 4 + 2 = ?",["20","24","26","28"],2],
+ ["What is 15% of 200?",["15","20","30","40"],2],
+ ["If 5 books cost 50 coins, how much do 3 cost?",["20","25","30","35"],2]
+ ]
+},
+{
+ id:"detective",name:"Detective Lab",emoji:"🔎",skill:"Attention",
+ desc:"Observe and investigate",
+ questions:[
+ ["Which detail is different? AABBAABBAAB?",["A","B","The sequence is regular","There are no letters"],2],
+ ["A room has 3 lights. Two are switched off. How many lights remain?",["1","2","3","0"],2],
+ ["Which word is written differently?",["MIND","MIND","MINO","MIND"],2]
+ ]
+},
+{
+ id:"strategy",name:"Strategy Lab",emoji:"♟️",skill:"Strategic thinking",
+ desc:"Plan your next move",
+ questions:[
+ ["You have 10 energy points. A route costs 4. How many remain?",["4","5","6","7"],2],
+ ["You need to finish 3 tasks. Which plan is most organized?",["Start randomly","Prioritize and schedule","Ignore one","Do all at once"],1],
+ ["A puzzle has two possible paths. What is the best first step?",["Guess immediately","Examine both paths","Quit","Choose randomly"],1]
+ ]
 }
+];
+
+let currentLab=0;
+let questionIndex=0;
+let answers={};
+let locked=false;
+
+function showScreen(id){
+ ["welcome","labs","challenge","report"].forEach(x=>
+ document.getElementById(x).classList.add("hidden")
+ );
+ document.getElementById(id).classList.remove("hidden");
+ window.scrollTo(0,0);
+}
+
+function renderLabs(){
+ const grid=document.getElementById("labGrid");
+ grid.innerHTML="";
+ labs.forEach((lab,i)=>{
+ const done=answers[lab.id]?.completed;
+ const b=document.createElement("button");
+ b.className="lab"+(done?" done":"");
+ b.innerHTML=`<span class="emoji">${lab.emoji}</span>
+ <strong>${lab.name}</strong>
+ <small>${done?"✓ Completed":lab.desc}</small>`;
+ b.onclick=()=>startLab(i);
+ grid.appendChild(b);
+ });
+ const count=labs.filter(l=>answers[l.id]?.completed).length;
+ document.getElementById("overallProgress").style.width=count*20+"%";
+ document.getElementById("progressText").textContent=count+" / 5 laboratories completed";
+}
+
+function startLab(i){
+ currentLab=i;
+ questionIndex=0;
+ answers[labs[i].id]={score:0,correct:0,completed:false};
+ renderQuestion();
+ showScreen("challenge");
+}
+
+function renderQuestion(){
+ locked=false;
+ const lab=labs[currentLab];
+ const q=lab.questions[questionIndex];
+ document.getElementById("labName").textContent=lab.emoji+" "+lab.name.toUpperCase();
+ document.getElementById("questionCount").textContent="Question "+(questionIndex+1)+" / 3";
+ document.getElementById("questionProgress").style.width=((questionIndex+1)/3*100)+"%";
+ document.getElementById("questionText").textContent=q[0];
+ document.getElementById("feedback").textContent="";
+ document.getElementById("nextButton").classList.add("hidden");
+ document.getElementById("doctorText").textContent="Observe carefully and choose your answer.";
+ const box=document.getElementById("options");
+ box.innerHTML="";
+ q[1].forEach((answer,i)=>{
+ const b=document.createElement("button");
+ b.className="option";
+ b.textContent=answer;
+ b.onclick=()=>chooseAnswer(i);
+ box.appendChild(b);
+ });
+}
+
+function chooseAnswer(i){
+ if(locked)return;
+ locked=true;
+ const lab=labs[currentLab];
+ const q=lab.questions[questionIndex];
+ const correct=i===q[2];
+ const result=answers[lab.id];
+ if(correct){
+ result.score+=100;
+ result.correct++;
+ document.getElementById("feedback").textContent="✓ CORRECT! Excellent observation!";
+ document.getElementById("doctorText").textContent="Well done! Your answer is correct.";
+ }else{
+ document.getElementById("feedback").textContent="Not quite! The correct answer is: "+q[1][q[2]];
+ document.getElementById("doctorText").textContent="Every challenge is a learning opportunity.";
+ }
+ document.querySelectorAll(".option").forEach((b,index)=>{
+ b.disabled=true;
+ if(index===q[2])b.style.borderColor="#57e6b1";
+ if(index===i&&!correct)b.style.borderColor="#ff72bd";
+ });
+ const next=document.getElementById("nextButton");
+ next.textContent=questionIndex===2?"FINISH LAB ✓":"NEXT QUESTION →";
+ next.classList.remove("hidden");
+}
+
+function nextQuestion(){
+ if(questionIndex<2){
+ questionIndex++;
+ renderQuestion();
+ }else{
+ answers[labs[currentLab].id].completed=true;
+ renderLabs();
+ if(labs.every(l=>answers[l.id]?.completed)){
+ makeReport();
+ showScreen("report");
+ }else{
+ showScreen("labs");
+ }
+ }
+}
+
+function makeReport(){
+ let total=0,correct=0;
+ const bars=document.getElementById("reportBars");
+ bars.innerHTML="";
+ labs.forEach(lab=>{
+ const r=answers[lab.id];
+ total+=r.score;
+ correct+=r.correct;
+ const percent=Math.round(r.score/300*100);
+ const item=document.createElement("div");
+ item.style.margin="15px 0";
+ item.innerHTML=`<div style="display:flex;justify-content:space-between;font-size:13px">
+ <b>${lab.emoji} ${lab.skill}</b><span>${percent}%</span></div>
+ <div class="report-bar"><div style="width:${percent}%"></div></div>`;
+ bars.appendChild(item);
+ });
+ document.getElementById("totalScore").textContent=total+" / 1500";
+ document.getElementById("correctCount").textContent=correct+" / 15";
+ const strongest=[...labs].sort((a,b)=>answers[b.id].score-answers[a.id].score)[0];
+ document.getElementById("analysis").textContent=
+ "Your strongest performance in this session was "+strongest.skill+
+ ". You answered "+correct+" out of 15 questions correctly. "+
+ "This report describes your performance in these particular game challenges. "+
+ "Further practice can help you explore and develop different thinking skills.";
+}
+
+function restart(){
+ answers={};
+ renderLabs();
+ showScreen("welcome");
+}
+renderLabs();
 </script>
 </body>
 </html>
